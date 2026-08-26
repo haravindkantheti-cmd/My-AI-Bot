@@ -1,59 +1,115 @@
 # AI Assistant Bot
 
-A small local AI chatbot app that runs in the browser and uses Ollama + LangChain for local model inference.
+A private, browser-based chat assistant powered by FastAPI, LangChain, and a local Ollama model. Messages are processed locally, so the application does not require a cloud API key.
 
 ## Features
 
-- Browser-based chat interface
-- Runs locally on your machine
-- Uses your Ollama model for privacy and speed
-- One-click startup on Windows
+- Simple browser chat interface
+- Local AI responses through Ollama
+- FastAPI backend with a `/chat` endpoint
+- Health check at `/health`
+- Windows launch scripts that wait for the server before opening the browser
 
 ## Requirements
 
-- Python 3.12+
-- Ollama installed and running
-- A downloaded model such as `llama3.2`
+- Windows 10 or later
+- Python 3.14 or later
+- Ollama
+- The `llama3.2` Ollama model
 
-## One-click startup on Windows
+## Installation
 
-Double-click the file below:
+1. Install Ollama from [ollama.com](https://ollama.com/download).
+2. Open PowerShell and download the model:
 
-- [run.bat](run.bat)
+	```powershell
+	ollama pull llama3.2
+	```
 
-This will start the FastAPI app and open the browser automatically.
+3. Open the project directory:
 
-## Manual run
+	```powershell
+	Set-Location "AI assistant bot"
+	```
 
-```powershell
-Set-Location "C:\Users\LENOVO\Downloads\one\AI assistant bot"
-& ".\.venv\Scripts\python.exe" -m uvicorn main:app --host 0.0.0.0 --port 8000
-```
+4. Run the setup script:
 
-Then open:
+	```powershell
+	.\setup.bat
+	```
+
+	This creates `.venv` and installs the Python dependencies.
+
+## Run the application
+
+For the easiest startup, double-click [run.bat](run.bat). It starts the server and opens:
 
 ```text
 http://localhost:8000
 ```
 
-## Pull the model
+You can also use PowerShell:
 
 ```powershell
+powershell -ExecutionPolicy Bypass -File .\run.ps1
+```
+
+Or start the server manually:
+
+```powershell
+& ".\.venv\Scripts\python.exe" -m uvicorn main:app --host 0.0.0.0 --port 8000
+```
+
+## Test the application
+
+Run the built-in tests with:
+
+```powershell
+& ".\.venv\Scripts\python.exe" -m unittest -v
+```
+
+Check the server status in a browser or PowerShell:
+
+```powershell
+Invoke-WebRequest http://localhost:8000/health -UseBasicParsing
+```
+
+## Project structure
+
+```text
+AI assistant bot/
+├── main.py              # FastAPI application and Ollama integration
+├── templates/index.html # Browser chat interface
+├── test_app_paths.py    # Application path test
+├── pyproject.toml       # Project metadata and dependencies
+├── setup.bat            # Windows setup script
+├── run.bat              # Windows launcher
+└── run.ps1              # PowerShell launcher
+```
+
+## Troubleshooting
+
+### The browser cannot connect
+
+Make sure the launcher window is still open and visit `http://localhost:8000`. If necessary, run `setup.bat` first and then run `run.bat` again.
+
+### The assistant cannot reply
+
+Check that Ollama is running and that the model is installed:
+
+```powershell
+ollama list
 ollama pull llama3.2
 ```
 
-## GitHub setup
+### PowerShell scripts are blocked
 
-```bash
-git init
-git add .
-git commit -m "Initial AI assistant bot"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
-git push -u origin main
+Use `run.bat`, or run the PowerShell script with a temporary policy bypass:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run.ps1
 ```
 
-## Notes
+## License
 
-- The app is designed for local use and does not require cloud APIs.
-- If the model is not available, run `ollama pull llama3.2` first.
+This project is for personal and educational use.
