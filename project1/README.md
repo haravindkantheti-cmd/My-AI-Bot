@@ -17,7 +17,7 @@ cd path\to\project1
 Then open:
 
 ```text
-http://192.168.1.5:8000
+http://localhost:8000
 ```
 
 ## Model setup
