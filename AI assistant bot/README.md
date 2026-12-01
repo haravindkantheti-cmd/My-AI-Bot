@@ -113,3 +113,6 @@ powershell -ExecutionPolicy Bypass -File .\run.ps1
 ## License
 
 This project is for personal and educational use.
+🚀 Live Website
+
+"Open My AI Chatbot" (https://laptop-packaging-easily-integrity.trycloudflare.com)
